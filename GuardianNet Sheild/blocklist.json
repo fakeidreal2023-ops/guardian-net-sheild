@@ -1,0 +1,35 @@
+{
+  "ads": [
+    "doubleclick.net",
+    "googleads.g.doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "googletagmanager.com",
+    "google-analytics.com",
+    "facebook.com/tr",
+    "connect.facebook.net",
+    "amazon-adsystem.com"
+  ],
+  "trackers": [
+    "google-analytics.com",
+    "googletagmanager.com",
+    "facebook.com/tr",
+    "connect.facebook.net",
+    "analytics.twitter.com",
+    "api.mixpanel.com",
+    "events.google.com",
+    "stats.g.doubleclick.net"
+  ],
+  "malware": [
+    "malware-site.com",
+    "phishing-site.com",
+    "malicious-domain.com",
+    "virus-site.com",
+    "trojan-site.com",
+    "spyware-site.com",
+    "adware-site.com",
+    "scam-site.com",
+    "fake-site.com",
+    "malware-distribution.com"
+  ]
+}

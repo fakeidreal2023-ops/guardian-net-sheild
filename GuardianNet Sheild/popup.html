@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardianNet Shield</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="logo-section">
+                <span class="shield-icon">🛡️</span>
+                <h1>GuardianNet Shield</h1>
+            </div>
+            <div class="status-section">
+                <span id="statusDot" class="status-dot active"></span>
+                <span id="statusText" class="status-text">ACTIVE</span>
+            </div>
+        </div>
+
+        <!-- Main Shield Control -->
+        <div class="shield-control">
+            <div class="control-left">
+                <label class="switch">
+                    <input type="checkbox" id="shieldToggle" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="control-label">Protection Shield</span>
+            </div>
+            <div class="control-right">
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <span class="stat-value" id="totalThreats">0</span>
+                        <span class="stat-label">Threats Blocked</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-value" id="totalThreatsDetected">0</span>
+                        <span class="stat-label">Threats Detected</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-value" id="protectionScore">100%</span>
+                        <span class="stat-label">Protection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="main-row">
+            <div class="stats-container">
+            <div class="stat-card ads" data-type="ads">
+                <div class="card-header">
+                    <span class="card-icon">🚫</span>
+                    <span class="card-title">Ads</span>
+                </div>
+                <div class="card-body">
+                    <span class="card-number" id="adsCount">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card trackers" data-type="trackers">
+                <div class="card-header">
+                    <span class="card-icon">👁️</span>
+                    <span class="card-title">Trackers</span>
+                </div>
+                <div class="card-body">
+                    <span class="card-number" id="trackersCount">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card malware" data-type="malware">
+                <div class="card-header">
+                    <span class="card-icon">🦠</span>
+                    <span class="card-title">Malware</span>
+                </div>
+                <div class="card-body">
+                    <span class="card-number" id="malwareCount">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card popups" data-type="popups">
+                <div class="card-header">
+                    <span class="card-icon">🪟</span>
+                    <span class="card-title">Popups</span>
+                </div>
+                <div class="card-body">
+                    <span class="card-number" id="popupsCount">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card insecure" data-type="insecure">
+                <div class="card-header">
+                    <span class="card-icon">⚠️</span>
+                    <span class="card-title">Insecure</span>
+                </div>
+                <div class="card-body">
+                    <span class="card-number" id="insecureCount">0</span>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Network Performance -->
+        <div class="network-panel">
+            <div class="panel-header">
+                <span class="panel-icon">🌐</span>
+                <span class="panel-title">Network Performance</span>
+            </div>
+            <div class="network-metrics">
+                <div class="metric">
+                    <span class="metric-label">Connection</span>
+                    <span class="metric-value" id="connectionType">Checking...</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Speed</span>
+                    <span class="metric-value" id="downlink">Checking...</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Latency</span>
+                    <span class="metric-value" id="latency">Checking...</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Health</span>
+                    <span class="metric-value" id="networkHealth">Good</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Controls -->
+        <div class="emergency-panel">
+            <div class="panel-header">
+                <span class="panel-icon">🚨</span>
+                <span class="panel-title">Emergency Controls</span>
+            </div>
+            <div class="emergency-controls">
+                <div class="emergency-control">
+                    <label class="switch">
+                        <input type="checkbox" id="emergencyBypass">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="control-label">Disable on this site</span>
+                </div>
+                <div class="emergency-info">
+                    <span class="info-text">Use this if sites are breaking</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-container">
+            <button id="whitelistBtn" class="action-btn">
+                <span class="btn-icon">📝</span>
+                <span class="btn-text">Whitelist</span>
+            </button>
+            <button id="settingsBtn" class="action-btn">
+                <span class="btn-icon">⚙️</span>
+                <span class="btn-text">Settings</span>
+            </button>
+            <button id="reportBtn" class="action-btn primary">
+                <span class="btn-icon">📊</span>
+                <span class="btn-text">Report</span>
+            </button>
+            <button id="resetBtn" class="action-btn danger">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">Reset</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
